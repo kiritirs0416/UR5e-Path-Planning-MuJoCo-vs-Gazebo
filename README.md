@@ -11,18 +11,18 @@ Comparative performance study of a 6-DOF **Universal Robots UR5e** manipulator p
 ## Project Progress
 - [x] **Day 1 — MuJoCo Setup & Benchmarking:** Built custom MJCF scene (`scenes/ur5e_pick_place.xml`), implemented IK + minimum-jerk planner (`run_pick_place.py`), and completed 20-trial perturbation benchmark (`benchmark_20_trials.py`).
 - [x] **Day 2 — Gazebo Setup & Scene Alignment:** Spawned UR5e in Gazebo Jetty & RViz2, verified `/joint_trajectory_controller/joint_trajectory` motion, and spawned the matching obstacle scene (`scenes/gazebo_obstacle_scene.sdf`).
-- [ ] **Day 3 — Gazebo Pick-and-Place Benchmark:** Execute matching trajectory in Gazebo and log all 6 rubric metrics for side-by-side comparison.
+- [x] **Day 3 — Gazebo Pick-and-Place Benchmark:** Executed matching 12.0s collision-free minimum-jerk trajectory (`run_gazebo_pick_place.py`) and logged all 6 rubric metrics for side-by-side comparison.
 
 ## Benchmark Results (MuJoCo vs. Gazebo)
 
 | Metric | MuJoCo (Visual) | MuJoCo (Headless, 20 Trials) | Gazebo Jetty (ROS 2) |
 | :--- | :--- | :--- | :--- |
-| **Task Success Rate** | 100% (1/1) | 95.0% (19/20) | *In Progress* |
-| **Task Duration (Sim / Wall)** | 12.00 s / 11.99 s | 12.00 s / 0.04 s | *In Progress* |
-| **CPU / Peak RAM** | 72.7% / 477.2 MB | 199.6% / 208.4 MB | *In Progress* |
-| **Motion Smoothness (Mean Jerk)** | 6.47 rad/s³ | 6.47 rad/s³ | *In Progress* |
-| **Physics Stability** | 0 collisions | 0 collisions (19 pass; Trial 12 IK outlier) | *In Progress* |
-| **Real-Time Factor (RTF)** | 1.00x | 301.9x | *In Progress* |
+| **Task Success Rate** | 100% (1/1) | 95.0% (19/20) | 100% (PASS, 0.0000 rad err) |
+| **Task Duration (Sim / Wall)** | 12.00 s / 11.99 s | 12.00 s / 0.04 s | 12.00 s / 12.00 s |
+| **CPU / Peak RAM** | 72.7% / 477.2 MB | 199.6% / 208.4 MB | 140.3% / 933.1 MB |
+| **Motion Smoothness (Mean Jerk)** | 6.47 rad/s³ | 6.47 rad/s³ | 57.44 rad/s³ |
+| **Physics Stability** | 0 collisions | 0 collisions (19 pass; Trial 12 IK outlier) | 0 collisions |
+| **Real-Time Factor (RTF)** | 1.00x | 301.9x | 1.00x |
 
 ## Gazebo Scene Preview
 ![UR5e Gazebo Pick-and-Place Scene](assets/gazebo_ur5e_scene.png)
@@ -47,3 +47,7 @@ Comparative performance study of a 6-DOF **Universal Robots UR5e** manipulator p
       --reptype gz.msgs.Boolean \
       --timeout 5000 \
       --req "sdf_filename: \"$PWD/scenes/gazebo_obstacle_scene.sdf\", name: \"pick_place_scene\""
+
+**Terminal 2 — Run Pick-and-Place Benchmark:**
+
+    python3 run_gazebo_pick_place.py
